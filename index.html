@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Greeting Card</title>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNFX229N6K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PNFX229N6K');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .box {
+      max-width: 560px;
+      width: 100%;
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      background: #111827;
+    }
+    .label {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+      display: block;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 6px;
+    }
+    .label-row .label { margin: 0; }
+    .link-btn {
+      background: transparent;
+      color: #7dd3fc;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .row { display: flex; gap: 8px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .theme-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: right;
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+    }
+    input[readonly] { color: #94a3b8; font-size: 12px; }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-primary { background: #38bdf8; color: #0f172a; width: 100%; margin-top: 10px; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-whatsapp { background: #22c55e; color: #052e16; width: 100%; margin-top: 10px; }
+    .status {
+      font-size: 12px;
+      color: #86efac;
+      min-height: 16px;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .marquee-wrap {
+      margin-top: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 12px 0;
+      overflow: hidden;
+      background: #0b1120;
+      border-radius: 10px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .marquee-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e2e8f0;
+      text-align: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-topics 48s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fef08a;
+      margin-right: 44px;
+      white-space: nowrap;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+    .marquee-item:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .marquee-item::after {
+      content: "•";
+      margin-left: 44px;
+      color: #94a3b8;
+    }
+    @keyframes scroll-topics {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .footer-link {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .footer-link a { color: #cbd5e1; text-decoration: none; }
+    .footer-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <canvas id="card" width="1080" height="1080"></canvas>
+
+    <div id="themeName" class="theme-status">Theme: Royal Midnight</div>
+
+    <div class="grid-2">
+      <div>
+        <label class="label" for="nameInput">Your name</label>
+        <input id="nameInput" type="text" maxlength="40" placeholder="e.g. Praveen" />
+      </div>
+      <div>
+        <label class="label" for="companyInput">Company / Brand name</label>
+        <input id="companyInput" type="text" maxlength="50" placeholder="e.g. 4Startup" />
+      </div>
+    </div>
+
+    <div class="label-row">
+      <label class="label" for="servicesInput">Your marquee services (comma-separated)</label>
+      <button id="resetServicesBtn" class="link-btn" type="button">Reset default</button>
+    </div>
+    <input
+      id="servicesInput"
+      type="text"
+      maxlength="320"
+      placeholder="e.g. Cloud Migration, AI Audits, Corporate Workshops"
+    />
+
+    <button id="downloadBtn" class="btn-primary" type="button">Download PNG Card</button>
+
+    <label class="label" for="shareLink">Your shareable link</label>
+    <div class="row">
+      <input id="shareLink" type="text" readonly />
+      <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
+    </div>
+
+    <button id="shareBtn" class="btn-whatsapp" type="button">Share on WhatsApp / Share Sheet</button>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <!-- Editable Services Marquee (tracked in GA4 + UTM to praveenkpr.com) -->
+    <div class="marquee-wrap" aria-label="Services Marquee">
+      <div id="marqueeHeading" class="marquee-heading">Advisory &amp; Training Services</div>
+      <div id="marqueeTrack" class="marquee-track"></div>
+    </div>
+
+    <div class="footer-link">
+      <a href="https://www.praveenkpr.com/" target="_blank" rel="noopener">https://www.praveenkpr.com/</a>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SERVICES = [
+      "Design Thinking & Problem Solving",
+      "Six Sigma & Process Excellence",
+      "Operations & SLA Governance",
+      "RCA & FMEA",
+      "QMS & ISO Internal Audits",
+      "Client Escalation & Stakeholder Mgmt",
+      "Venture Building & Lean Execution",
+      "Appraisal, PLI & Team Alignment"
+    ];
+    const STORAGE_KEY = "ny2027_custom_services_v1";
+
+    const canvas = document.getElementById("card");
+    const ctx = canvas.getContext("2d");
+    const nameInput = document.getElementById("nameInput");
+    const companyInput = document.getElementById("companyInput");
+    const servicesInput = document.getElementById("servicesInput");
+    const resetServicesBtn = document.getElementById("resetServicesBtn");
+    const shareLinkInput = document.getElementById("shareLink");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const themeNameEl = document.getElementById("themeName");
+    const statusEl = document.getElementById("status");
+    const marqueeHeadingEl = document.getElementById("marqueeHeading");
+    const marqueeTrackEl = document.getElementById("marqueeTrack");
+
+    const themes = [
+      { name: "Royal Midnight", bgStart: "#1d4ed8", bgEnd: "#0f172a", title: "#f8fafc", subtitle: "#cbd5e1", accent: "#fde047", company: "#e2e8f0", footer: "rgba(248,250,252,0.78)" },
+      { name: "Emerald Gold", bgStart: "#047857", bgEnd: "#022c22", title: "#fefce8", subtitle: "#d1fae5", accent: "#facc15", company: "#ecfdf5", footer: "rgba(254,252,232,0.78)" },
+      { name: "Festive Crimson", bgStart: "#9f1239", bgEnd: "#2e1065", title: "#fff1f2", subtitle: "#fbcfe8", accent: "#fcd34d", company: "#ffe4e6", footer: "rgba(255,241,242,0.78)" }
+    ];
+
+    let currentTheme = 0;
+
+    function showStatus(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(() => { statusEl.textContent = ""; }, 2500);
+    }
+
+    function parseServices(raw) {
+      const items = String(raw || "")
+        .split(/[,\n|]+/)
+        .map((s) => s.trim().slice(0, 60))
+        .filter(Boolean)
+        .slice(0, 12);
+      return items.length ? items : DEFAULT_SERVICES.slice();
+    }
+
+    function isDefaultServices(list) {
+      return (
+        list.length === DEFAULT_SERVICES.length &&
+        list.every((item, i) => item.toLowerCase() === DEFAULT_SERVICES[i].toLowerCase())
+      );
+    }
+
+    function getShareUrl(name, company, servicesList) {
+      const url = new URL(location.href);
+      url.search = "";
+      url.hash = "";
+      if (name) url.searchParams.set("from", name);
+      if (company) url.searchParams.set("company", company);
+      if (!isDefaultServices(servicesList)) {
+        url.searchParams.set("services", servicesList.join("|"));
+      }
+      return url.toString();
+    }
+
+    function renderMarquee(servicesList, companyName, senderName) {
+      const isCustom = !isDefaultServices(servicesList);
+      marqueeHeadingEl.textContent = companyName
+        ? `Services by ${companyName}`
+        : (isCustom ? "Featured Services" : "Advisory & Training Services");
+
+      marqueeTrackEl.textContent = "";
+      const doubled = [...servicesList, ...servicesList];
+
+      doubled.forEach((topic) => {
+        const span = document.createElement("span");
+        span.className = "marquee-item";
+        span.textContent = topic;
+        span.addEventListener("click", () => {
+          const activeSender = nameInput.value.trim() || senderName || "direct";
+          const activeCompany = companyInput.value.trim() || companyName || "none";
+          if (typeof gtag === "function") {
+            gtag("event", "marquee_click", {
+              topic_name: topic,
+              shared_by: activeSender,
+              company_name: activeCompany,
+              service_source: isCustom ? "custom" : "default"
+            });
+          }
+          window.open(
+            `https://www.praveenkpr.com/?utm_source=ny2027_card&utm_medium=marquee&utm_campaign=${encodeURIComponent(topic)}&utm_content=${encodeURIComponent(activeCompany)}`,
+            "_blank",
+            "noopener"
+          );
+        });
+        marqueeTrackEl.appendChild(span);
+      });
+    }
+
+    function drawCard(senderName, companyName) {
+      const w = canvas.width, h = canvas.height;
+      const t = themes[currentTheme];
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, t.bgStart);
+      grad.addColorStop(1, t.bgEnd);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = t.title;
+      ctx.textAlign = "center";
+      ctx.font = "700 76px system-ui, sans-serif";
+      ctx.fillText("Happy New Year 2027", w / 2, h * 0.34);
+
+      ctx.fillStyle = t.subtitle;
+      ctx.font = "400 40px system-ui, sans-serif";
+      ctx.fillText("Wishing you growth, clarity & impact", w / 2, h * 0.44);
+
+      const displayName = senderName || "Your Name";
+      ctx.fillStyle = t.accent;
+      ctx.font = "700 54px system-ui, sans-serif";
+      ctx.fillText(`From: ${displayName}`, w / 2, h * 0.59);
+
+      if (companyName) {
+        ctx.fillStyle = t.company;
+        ctx.font = "600 38px system-ui, sans-serif";
+        ctx.fillText(companyName, w / 2, h * 0.67);
+      }
+
+    
+      themeNameEl.textContent = `Theme: ${t.name}`;
+    }
+
+    function syncUI(persist = true) {
+      const cleanName = nameInput.value.trim();
+      const cleanCompany = companyInput.value.trim();
+      const servicesList = parseServices(servicesInput.value);
+
+      if (persist) {
+        try {
+          if (isDefaultServices(servicesList)) localStorage.removeItem(STORAGE_KEY);
+          else localStorage.setItem(STORAGE_KEY, servicesList.join("|"));
+        } catch {}
+      }
+
+      drawCard(cleanName, cleanCompany);
+      renderMarquee(servicesList, cleanCompany, cleanName);
+      shareLinkInput.value = getShareUrl(cleanName, cleanCompany, servicesList);
+    }
+
+    function nextTheme() {
+      currentTheme = (currentTheme + 1) % themes.length;
+      drawCard(nameInput.value.trim(), companyInput.value.trim());
+    }
+
+    const params = new URLSearchParams(location.search);
+    const initialName = (params.get("from") || "").trim();
+    const initialCompany = (params.get("company") || "").trim();
+    const paramServices = (params.get("services") || "").trim();
+
+    let savedServices = "";
+    try { savedServices = localStorage.getItem(STORAGE_KEY) || ""; } catch {}
+
+    if (initialName) nameInput.value = initialName;
+    if (initialCompany) companyInput.value = initialCompany;
+
+    const initialServicesList = parseServices(paramServices || savedServices || DEFAULT_SERVICES.join(", "));
+    servicesInput.value = initialServicesList.join(", ");
+
+    syncUI(Boolean(paramServices));
+
+    setInterval(nextTheme, 2500);
+    nameInput.addEventListener("input", () => syncUI(false));
+    companyInput.addEventListener("input", () => syncUI(false));
+    servicesInput.addEventListener("input", () => syncUI(true));
+
+    resetServicesBtn.addEventListener("click", () => {
+      servicesInput.value = DEFAULT_SERVICES.join(", ");
+      syncUI(true);
+      showStatus("Restored default services");
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const cleanName = nameInput.value.trim() || "greeting";
+      const cleanCompany = companyInput.value.trim();
+      const slugSource = cleanCompany ? `${cleanName}-${cleanCompany}` : cleanName;
+      const safeSlug = slugSource.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const link = document.createElement("a");
+      link.download = `new-year-2027-${safeSlug || "greeting"}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showStatus("PNG downloaded!");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const url = shareLinkInput.value;
+      try { await navigator.clipboard.writeText(url); }
+      catch { shareLinkInput.select(); document.execCommand("copy"); }
+      showStatus("Share link copied!");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      const cleanName = nameInput.value.trim();
+      const cleanCompany = companyInput.value.trim();
+      const servicesList = parseServices(servicesInput.value);
+      const shareUrl = getShareUrl(cleanName, cleanCompany, servicesList);
+      const senderLabel = cleanName && cleanCompany
+        ? `${cleanName} (${cleanCompany})`
+        : (cleanName || cleanCompany || "");
+      const serviceSummary = servicesList.slice(0, 3).join(", ");
+      const message = senderLabel
+        ? `Happy New Year 2027 from ${senderLabel}! Services: ${serviceSummary}. Create/share your card: ${shareUrl}`
+        : `Happy New Year 2027! Add your name, company & services to share: ${shareUrl}`;
+
+      if (navigator.share) {
+        try {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          const file = blob ? new File([blob], "happy-new-year-2027.png", { type: "image/png" }) : null;
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: "Happy New Year 2027", text: message, files: [file] });
+            return;
+          }
+          await navigator.share({ title: "Happy New Year 2027", text: message, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
