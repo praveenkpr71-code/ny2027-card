@@ -13,7 +13,6 @@
     gtag('js', new Date());
     gtag('config', 'G-PNFX229N6K');
   </script>
-
   <style>
     * { box-sizing: border-box; }
     body {
@@ -24,7 +23,7 @@
       place-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: 16px;
+      padding: 16px 16px 100px;
     }
     .box {
       max-width: 560px;
@@ -41,6 +40,37 @@
       border-radius: 12px;
       display: block;
       background: #111827;
+    }
+    .theme-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: right;
+    }
+    .greetings-tab-wrap {
+      margin-top: 14px;
+    }
+    .greetings-tab-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #0284c7;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .greetings-tab-btn:hover { opacity: 0.94; }
+    .greetings-panel {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 19, 34, 0.96);
+    }
+    .greetings-panel[hidden] {
+      display: none;
     }
     .label {
       font-size: 12px;
@@ -73,12 +103,6 @@
     @media (max-width: 520px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
-    .theme-status {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #cbd5e1;
-      text-align: right;
-    }
     input {
       width: 100%;
       min-width: 0;
@@ -110,13 +134,19 @@
       margin-top: 6px;
       text-align: center;
     }
+    .marquee-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(8, 13, 24, 0.94);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+    }
     .marquee-wrap {
-      margin-top: 16px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 12px 0;
       overflow: hidden;
-      background: #0b1120;
-      border-radius: 10px;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     }
@@ -126,7 +156,7 @@
       letter-spacing: 0.1em;
       color: #e2e8f0;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 700;
     }
     .marquee-track {
@@ -158,7 +188,7 @@
       100% { transform: translateX(-50%); }
     }
     .footer-link {
-      margin-top: 12px;
+      margin-top: 14px;
       text-align: center;
       font-size: 12px;
       opacity: 0.9;
@@ -173,47 +203,70 @@
 
     <div id="themeName" class="theme-status">Theme: Royal Midnight</div>
 
-    <div class="grid-2">
-      <div>
-        <label class="label" for="nameInput">Your name</label>
-        <input id="nameInput" type="text" maxlength="40" placeholder="e.g. Praveen" />
+    <div class="greetings-tab-wrap">
+      <button
+        id="shareGreetingsTab"
+        class="greetings-tab-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="greetingsPanel"
+      >
+        Share Your / Company Greetings
+      </button>
+
+      <div id="greetingsPanel" class="greetings-panel" hidden>
+        <div class="grid-2">
+          <div>
+            <label class="label" for="nameInput">Your name</label>
+            <input id="nameInput" type="text" maxlength="40" placeholder="e.g. Praveen" />
+          </div>
+          <div>
+            <label class="label" for="companyInput">Company / Brand name</label>
+            <input id="companyInput" type="text" maxlength="50" placeholder="e.g. 4Startup" />
+          </div>
+        </div>
+
+        <label class="label" for="companyDescInput">Company description / tagline (optional)</label>
+        <input
+          id="companyDescInput"
+          type="text"
+          maxlength="120"
+          placeholder="Short company description / tagline"
+        />
+
+        <div class="label-row">
+          <label class="label" for="servicesInput">Your marquee services (comma-separated)</label>
+          <button id="resetServicesBtn" class="link-btn" type="button">Reset default</button>
+        </div>
+        <input
+          id="servicesInput"
+          type="text"
+          maxlength="320"
+          placeholder="e.g. Cloud Migration, AI Audits, Corporate Workshops"
+        />
+
+        <button id="downloadBtn" class="btn-primary" type="button">Download PNG Card</button>
+
+        <label class="label" for="shareLink">Your shareable link</label>
+        <div class="row">
+          <input id="shareLink" type="text" readonly />
+          <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
+        </div>
+
+        <button id="shareBtn" class="btn-whatsapp" type="button">Share on WhatsApp / Share Sheet</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
       </div>
-      <div>
-        <label class="label" for="companyInput">Company / Brand name</label>
-        <input id="companyInput" type="text" maxlength="50" placeholder="e.g. 4Startup" />
-      </div>
-    </div>
-
-    <div class="label-row">
-      <label class="label" for="servicesInput">Your marquee services (comma-separated)</label>
-      <button id="resetServicesBtn" class="link-btn" type="button">Reset default</button>
-    </div>
-    <input
-      id="servicesInput"
-      type="text"
-      maxlength="320"
-      placeholder="e.g. Cloud Migration, AI Audits, Corporate Workshops"
-    />
-
-    <button id="downloadBtn" class="btn-primary" type="button">Download PNG Card</button>
-
-    <label class="label" for="shareLink">Your shareable link</label>
-    <div class="row">
-      <input id="shareLink" type="text" readonly />
-      <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
-    </div>
-
-    <button id="shareBtn" class="btn-whatsapp" type="button">Share on WhatsApp / Share Sheet</button>
-    <div id="status" class="status" role="status" aria-live="polite"></div>
-
-    <!-- Editable Services Marquee (tracked in GA4 + UTM to praveenkpr.com) -->
-    <div class="marquee-wrap" aria-label="Services Marquee">
-      <div id="marqueeHeading" class="marquee-heading">Advisory &amp; Training Services</div>
-      <div id="marqueeTrack" class="marquee-track"></div>
     </div>
 
     <div class="footer-link">
       <a href="https://www.praveenkpr.com/" target="_blank" rel="noopener">https://www.praveenkpr.com/</a>
+    </div>
+  </div>
+
+  <div class="marquee-dock" id="marqueeDock" aria-label="Services marquee">
+    <div class="marquee-wrap" aria-label="Services Marquee">
+      <div id="marqueeHeading" class="marquee-heading">Advisory &amp; Training Services</div>
+      <div id="marqueeTrack" class="marquee-track"></div>
     </div>
   </div>
 
@@ -232,8 +285,11 @@
 
     const canvas = document.getElementById("card");
     const ctx = canvas.getContext("2d");
+    const shareGreetingsTab = document.getElementById("shareGreetingsTab");
+    const greetingsPanel = document.getElementById("greetingsPanel");
     const nameInput = document.getElementById("nameInput");
     const companyInput = document.getElementById("companyInput");
+    const companyDescInput = document.getElementById("companyDescInput");
     const servicesInput = document.getElementById("servicesInput");
     const resetServicesBtn = document.getElementById("resetServicesBtn");
     const shareLinkInput = document.getElementById("shareLink");
@@ -246,12 +302,22 @@
     const marqueeTrackEl = document.getElementById("marqueeTrack");
 
     const themes = [
-      { name: "Royal Midnight", bgStart: "#1d4ed8", bgEnd: "#0f172a", title: "#f8fafc", subtitle: "#cbd5e1", accent: "#fde047", company: "#e2e8f0", footer: "rgba(248,250,252,0.78)" },
-      { name: "Emerald Gold", bgStart: "#047857", bgEnd: "#022c22", title: "#fefce8", subtitle: "#d1fae5", accent: "#facc15", company: "#ecfdf5", footer: "rgba(254,252,232,0.78)" },
-      { name: "Festive Crimson", bgStart: "#9f1239", bgEnd: "#2e1065", title: "#fff1f2", subtitle: "#fbcfe8", accent: "#fcd34d", company: "#ffe4e6", footer: "rgba(255,241,242,0.78)" }
+      { name: "Royal Midnight", bgStart: "#1d4ed8", bgEnd: "#0f172a", title: "#f8fafc", subtitle: "#cbd5e1", accent: "#fde047", company: "#e2e8f0", desc: "rgba(226,232,240,0.86)" },
+      { name: "Emerald Gold", bgStart: "#047857", bgEnd: "#022c22", title: "#fefce8", subtitle: "#d1fae5", accent: "#facc15", company: "#ecfdf5", desc: "rgba(236,253,245,0.86)" },
+      { name: "Festive Crimson", bgStart: "#9f1239", bgEnd: "#2e1065", title: "#fff1f2", subtitle: "#fbcfe8", accent: "#fcd34d", company: "#ffe4e6", desc: "rgba(255,228,230,0.86)" }
     ];
 
     let currentTheme = 0;
+
+    // Toggle the single Share Your / Company Greetings panel
+    shareGreetingsTab.addEventListener("click", () => {
+      const isHidden = greetingsPanel.hidden;
+      greetingsPanel.hidden = !isHidden;
+      shareGreetingsTab.setAttribute("aria-expanded", String(isHidden));
+      shareGreetingsTab.textContent = isHidden
+        ? "Close Greeting Form"
+        : "Share Your / Company Greetings";
+    });
 
     function showStatus(msg) {
       statusEl.textContent = msg;
@@ -275,15 +341,14 @@
       );
     }
 
-    function getShareUrl(name, company, servicesList) {
+    function getShareUrl(name, company, desc, servicesList) {
       const url = new URL(location.href);
       url.search = "";
       url.hash = "";
       if (name) url.searchParams.set("from", name);
       if (company) url.searchParams.set("company", company);
-      if (!isDefaultServices(servicesList)) {
-        url.searchParams.set("services", servicesList.join("|"));
-      }
+      if (desc) url.searchParams.set("desc", desc);
+      
       return url.toString();
     }
 
@@ -321,7 +386,7 @@
       });
     }
 
-    function drawCard(senderName, companyName) {
+    function drawCard(senderName, companyName, companyDesc) {
       const w = canvas.width, h = canvas.height;
       const t = themes[currentTheme];
       const grad = ctx.createLinearGradient(0, 0, w, h);
@@ -350,13 +415,19 @@
         ctx.fillText(companyName, w / 2, h * 0.67);
       }
 
-    
+      if (companyDesc) {
+        ctx.fillStyle = t.desc;
+        ctx.font = "400 28px system-ui, sans-serif";
+        ctx.fillText(companyDesc.slice(0, 60), w / 2, h * 0.74);
+      }
+
       themeNameEl.textContent = `Theme: ${t.name}`;
     }
 
     function syncUI(persist = true) {
       const cleanName = nameInput.value.trim();
       const cleanCompany = companyInput.value.trim();
+      const cleanDesc = companyDescInput.value.trim();
       const servicesList = parseServices(servicesInput.value);
 
       if (persist) {
@@ -366,19 +437,20 @@
         } catch {}
       }
 
-      drawCard(cleanName, cleanCompany);
+      drawCard(cleanName, cleanCompany, cleanDesc);
       renderMarquee(servicesList, cleanCompany, cleanName);
-      shareLinkInput.value = getShareUrl(cleanName, cleanCompany, servicesList);
+      shareLinkInput.value = getShareUrl(cleanName, cleanCompany, cleanDesc, servicesList);
     }
 
     function nextTheme() {
       currentTheme = (currentTheme + 1) % themes.length;
-      drawCard(nameInput.value.trim(), companyInput.value.trim());
+      drawCard(nameInput.value.trim(), companyInput.value.trim(), companyDescInput.value.trim());
     }
 
     const params = new URLSearchParams(location.search);
     const initialName = (params.get("from") || "").trim();
     const initialCompany = (params.get("company") || "").trim();
+    const initialDesc = (params.get("desc") || "").trim();
     const paramServices = (params.get("services") || "").trim();
 
     let savedServices = "";
@@ -386,6 +458,7 @@
 
     if (initialName) nameInput.value = initialName;
     if (initialCompany) companyInput.value = initialCompany;
+    if (initialDesc) companyDescInput.value = initialDesc;
 
     const initialServicesList = parseServices(paramServices || savedServices || DEFAULT_SERVICES.join(", "));
     servicesInput.value = initialServicesList.join(", ");
@@ -395,6 +468,7 @@
     setInterval(nextTheme, 2500);
     nameInput.addEventListener("input", () => syncUI(false));
     companyInput.addEventListener("input", () => syncUI(false));
+    companyDescInput.addEventListener("input", () => syncUI(false));
     servicesInput.addEventListener("input", () => syncUI(true));
 
     resetServicesBtn.addEventListener("click", () => {
@@ -425,8 +499,9 @@
     shareBtn.addEventListener("click", async () => {
       const cleanName = nameInput.value.trim();
       const cleanCompany = companyInput.value.trim();
+      const cleanDesc = companyDescInput.value.trim();
       const servicesList = parseServices(servicesInput.value);
-      const shareUrl = getShareUrl(cleanName, cleanCompany, servicesList);
+      const shareUrl = getShareUrl(cleanName, cleanCompany, cleanDesc, servicesList);
       const senderLabel = cleanName && cleanCompany
         ? `${cleanName} (${cleanCompany})`
         : (cleanName || cleanCompany || "");
